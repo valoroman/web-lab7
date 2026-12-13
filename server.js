@@ -1,0 +1,42 @@
+const express = require('express');
+const { Command } = require('commander');
+const fs = require('node:fs');
+
+const program = new Command();
+
+program
+    .requiredOption('--host <address>', 'Server address')
+    .requiredOption('--port <number>', 'Server port')
+    .requiredOption('--photos <directory>', 'Photo directory');
+
+program.parse();
+
+const options = program.opts();
+const port = Number(options.port);
+
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    program.error('Invalid port number');
+}
+
+fs.mkdirSync(options.photos, { recursive: true });
+
+const db = require('./db');
+const app = express();
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+
+async function start() {
+    await db.one('SELECT 1 AS status');
+    console.log('PostgreSQL connected');
+
+    app.listen(port, options.host, () => {
+        console.log(`Server started on port ${port}`);
+        console.log(`Photo directory: ${options.photos}`);
+    });
+}
+
+start().catch(error => {
+    console.error('Startup error:', error.message);
+    process.exit(1);
+});
