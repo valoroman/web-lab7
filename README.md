@@ -41,3 +41,38 @@ Nodemon and Postman.
 - Errors use JSON: {"error": "message"}.
 - Unsupported methods return 405 with an Allow header.
 - HTML forms are served without JavaScript.
+
+## How to run
+
+1. Install Docker Desktop.
+2. Copy .env.sample to .env.
+3. Set your database password in .env.
+4. Run docker compose up --build -d.
+
+## Service URLs
+
+- Registration: http://localhost:8000/register
+- Search: http://localhost:8000/search-form
+- Swagger: http://localhost:8000/docs/
+- API: http://localhost:8000/api/items
+
+## Testing
+
+Import collection.json into Postman.
+Set the working directory to the project directory.
+Attach a local JPEG photo to requests 03 and 12.
+Run Main tests.
+For the separate 500 test, stop the database,
+execute the request and start the database again.
+
+## Debugging
+
+Open chrome://inspect/#devices.
+Connect to localhost:9229.
+Nodemon automatically restarts the server.
+
+## Stop
+
+docker compose down
+
+Database records and photos remain in Docker volumes.
