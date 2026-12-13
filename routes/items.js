@@ -80,6 +80,7 @@ function createRouter(photoDir) {
     );
 
     require("./crud")(router, formatItem, validId, validName, photoDir, removePhoto);
+    require("./update")(router, formatItem, validId, validName);
     return router;
 }
 
