@@ -26,6 +26,25 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+const { createRouter } = require('./routes/items');
+
+app.use(createRouter(options.photos));
+
+app.use((err, req, res, next) => {
+    console.error(err.message);
+
+    const status =
+        err.status === 400 ||
+        err.name === 'MulterError'
+            ? 400 : 500;
+
+    res.status(status).json({
+        error: status === 400
+            ? err.message
+            : 'Internal server error'
+    });
+});
+
 async function start() {
     await db.one('SELECT 1 AS status');
     console.log('PostgreSQL connected');
