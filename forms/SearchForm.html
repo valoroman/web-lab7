@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory — Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            padding: 40px;
+        }
+        main {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+        }
+        input[type="number"] {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        a { color: #2563eb; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Inventory Service</h1>
+    <h2>Пошук речі</h2>
+
+    <form method="POST" action="/search">
+        <label for="id">Ідентифікатор речі</label>
+        <input type="number" id="id" name="id"
+               min="1" required>
+
+        <label>
+            <input type="checkbox" name="includePhoto">
+            Додати посилання на фотографію
+        </label>
+
+        <button type="submit">Знайти річ</button>
+    </form>
+
+    <p><a href="/register">Реєстрація нової речі</a></p>
+</main>
+</body>
+</html>

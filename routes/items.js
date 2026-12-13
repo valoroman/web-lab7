@@ -83,6 +83,7 @@ function createRouter(photoDir) {
     require("./update")(router, formatItem, validId, validName);
     require("./delete")(router, validId, photoDir, removePhoto);
     require("./photo")(router, validId, photoDir);
+    require("./forms")(router, formatItem, validId);
     return router;
 }
 

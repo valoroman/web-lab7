@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory — Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            padding: 40px;
+        }
+        main {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+        }
+        input, textarea {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+        }
+        a { color: #2563eb; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Inventory Service</h1>
+    <h2>Реєстрація речі</h2>
+
+    <form method="POST" action="/register"
+          enctype="multipart/form-data">
+
+        <label for="inventory_name">Назва речі *</label>
+        <input type="text" id="inventory_name"
+               name="inventory_name"
+               maxlength="255" required>
+
+        <label for="description">Опис</label>
+        <textarea id="description"
+                  name="description" rows="4"></textarea>
+
+        <label for="photo">Фотографія (до 5 МБ)</label>
+        <input type="file" id="photo" name="photo"
+               accept="image/jpeg,image/png,image/webp">
+
+        <button type="submit">Зареєструвати річ</button>
+    </form>
+
+    <p><a href="/search-form">Пошук речі</a></p>
+    <p><a href="/api/items">Усі зареєстровані речі</a></p>
+</main>
+</body>
+</html>
