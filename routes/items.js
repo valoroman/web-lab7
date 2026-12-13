@@ -79,6 +79,7 @@ function createRouter(photoDir) {
         }
     );
 
+    require("./crud")(router, formatItem, validId, validName, photoDir, removePhoto);
     return router;
 }
 
