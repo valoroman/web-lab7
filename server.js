@@ -28,6 +28,11 @@ app.use(express.urlencoded({ extended: false }));
 
 const { createRouter } = require('./routes/items');
 
+const swaggerUi = require("swagger-ui-express");
+const yaml = require("js-yaml");
+const spec = yaml.load(fs.readFileSync("openapi.yaml", "utf8"));
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(spec));
+
 app.use(createRouter(options.photos));
 
 app.use((req, res) => {
