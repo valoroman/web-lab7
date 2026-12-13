@@ -30,6 +30,10 @@ const { createRouter } = require('./routes/items');
 
 app.use(createRouter(options.photos));
 
+app.use((req, res) => {
+    res.status(404).json({ error: "Route not found" });
+});
+
 app.use((err, req, res, next) => {
     console.error(err.message);
 
